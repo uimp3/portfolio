@@ -155,16 +155,31 @@
 
   body {
     @apply font-body antialiased text-maintext;
-    background: linear-gradient(
-      135deg,    
-      color-mix(in srgb, var(--color-background), black 16%) 0%,
-      var(--color-background) 50%,
-      color-mix(in srgb, var(--color-background), white 16%) 100%
+    isolation: isolate;
+    background-color: var(--color-background);
+    background-image: linear-gradient(
+      180deg,
+      #0b0000 0%,
+      #200202 25%,
+      #2c0303 75%,
+      #3a0505 96.5%,
+      #590d0d 100%
+
     );
-    background-attachment: fixed;
     min-height: 100vh;
     /*Transition for theme switching*/
     transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+  }
+
+  /* Film grain: dithering to hide 8-bit gradient banding */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
