@@ -35,8 +35,8 @@ const getSocialIcon = (name: string): string => {
 <section id="home" class="hero">
                 <div class="hero-content ">
                     <div class="portrait-container ">
-                        <Image src={portraitLight} alt="me" class="portrait-light"/>
-                        <Image src={portraitDark} alt="me" class="portrait-dark"/>
+                        <Image src={portraitLight} alt="Portrait of Edwin Muñoz" class="portrait-light" loading="lazy" decoding="async"/>
+                        <Image src={portraitDark} alt="Portrait of Edwin Muñoz" class="portrait-dark" loading="lazy" decoding="async"/>
                     </div>
 
                     <div class="hero-text">
@@ -56,9 +56,10 @@ const getSocialIcon = (name: string): string => {
                                     <a
                                         href={social.url}
                                         target={social.name === 'Email' ? '_self' : '_blank'}
+                                        rel={social.name === 'Email' ? undefined : 'noopener noreferrer'}
                                         aria-label={social.name}
                                     >
-                                        <i class={getSocialIcon(social.name)}></i>
+                                        <i class={getSocialIcon(social.name)} aria-hidden="true"></i>
                                     </a>
                                 ) : null
                             ))}

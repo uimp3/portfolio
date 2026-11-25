@@ -6,8 +6,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: calc(100vh - var(--header-height) - var(--footer-height) - 4rem - 10rem);
-    min-height: calc(100dvh - var(--header-height) - var(--footer-height) - 4rem - 10rem);
+    min-height: calc(100vh - 14rem);
+    min-height: calc(100dvh - 14rem);
     padding: 8rem 0 6rem 0;
 }
 
@@ -81,14 +81,14 @@
 .hero-text h1 {
     font-size: 3.0rem;
     margin: 0;
-    color: var(--color-text);
+    color: var(--color-maintext);
     font-weight: bold;
     line-height: 1.0;
 }
 
 .tagline {
     font-size: 1.25rem;
-    color: var(--color-text);
+    color: var(--color-maintext);
     margin: 1.2rem 0 2.4rem 0;
     font-weight: 200;
 }

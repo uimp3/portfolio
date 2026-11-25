@@ -59,11 +59,13 @@ const { locale } = Astro.props as { locale: LocaleData };
               <a
                 href={social.url}
                 target={social.name === "Email" ? "_self" : "_blank"}
+                rel={social.name === "Email" ? undefined : "noopener noreferrer"}
                 class="contact-card opacity-0 group p-8 bg-accent/5 border border-accent/10 rounded-2xl hover:border-accent/40 hover:bg-accent/10 transition-all duration-300"
               >
                 <Icon
                   name={social.icon}
                   class="w-10 h-10 text-accent mb-4 mx-auto group-hover:scale-110 transition-transform"
+                  aria-hidden="true"
                 />
                 <h3 class="text-maintext font-bold mb-1">{social.name}</h3>
                 <p class="text-subtext text-xs truncate px-2">
@@ -92,6 +94,7 @@ const { locale } = Astro.props as { locale: LocaleData };
             <a
               href={locale.footer.repo}
               target="_blank"
+              rel="noopener noreferrer"
               class="flex items-center gap-1 text-subtext text-sm font-body hover:text-accent transition-colors"
             > GitHub
               <Icon name="mdi:github" class="w-4 h-4" />

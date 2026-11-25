@@ -13,20 +13,20 @@ const { projects } = Astro.props;
   <div class="project-modal-backdrop" data-modal-close></div>
   <div class="project-modal-panel" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
     <button type="button" class="project-modal-close" data-modal-close aria-label="Close gallery">
-      <Icon name="mdi:close" class="w-5 h-5" />
+      <Icon name="mdi:close" class="w-5 h-5" aria-hidden="true" />
     </button>
 
     <div class="project-modal-media">
       <button type="button" class="project-modal-nav project-modal-prev" data-modal-prev aria-label="Previous image">
-        <Icon name="mdi:chevron-left" class="w-6 h-6" />
+        <Icon name="mdi:chevron-left" class="w-6 h-6" aria-hidden="true" />
       </button>
 
       <figure class="project-modal-frame">
-        <img data-modal-image src="" alt="" class="project-modal-image" />
+        <img data-modal-image alt="" class="project-modal-image" decoding="async" />
       </figure>
 
       <button type="button" class="project-modal-nav project-modal-next" data-modal-next aria-label="Next image">
-        <Icon name="mdi:chevron-right" class="w-6 h-6" />
+        <Icon name="mdi:chevron-right" class="w-6 h-6" aria-hidden="true" />
       </button>
     </div>
 
@@ -36,7 +36,7 @@ const { projects } = Astro.props;
         <p class="text-sm text-subtext mt-1" data-modal-counter></p>
       </div>
       <a href="#" target="_blank" rel="noopener noreferrer" class="project-modal-link" data-modal-link>
-        <Icon name="mdi:open-in-new" class="w-4 h-4" />
+        <Icon name="mdi:open-in-new" class="w-4 h-4" aria-hidden="true" />
         <span>Open project</span>
       </a>
     </div>
@@ -69,8 +69,8 @@ const { projects } = Astro.props;
     width: min(92vw, 920px);
     margin: 6vh auto 0;
     border-radius: 1rem;
-    background: rgba(220, 38, 38, 0.08);
-    border: 1px solid rgba(220, 38, 38, 0.18);
+    background: color-mix(in srgb, var(--color-accent), transparent 92%);
+    border: 1px solid color-mix(in srgb, var(--color-accent), transparent 82%);
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
     padding: 1.5rem;
     backdrop-filter: blur(12px);
@@ -79,24 +79,24 @@ const { projects } = Astro.props;
   .project-modal-close,
   .project-modal-nav,
   .project-modal-link {
-    border: 1px solid rgba(220, 38, 38, 0.2);
-    background: rgba(220, 38, 38, 0.1);
-    color: rgb(220, 38, 38);
+    border: 1px solid color-mix(in srgb, var(--color-accent), transparent 80%);
+    background: color-mix(in srgb, var(--color-accent), transparent 90%);
+    color: var(--color-accent);
   }
 
   .project-modal-close:hover,
   .project-modal-nav:hover,
   .project-modal-link:hover {
-    background: rgba(220, 38, 38, 0.2);
-    border-color: rgba(220, 38, 38, 0.28);
+    background: color-mix(in srgb, var(--color-accent), transparent 80%);
+    border-color: color-mix(in srgb, var(--color-accent), transparent 72%);
   }
 
   .project-modal-close {
     position: absolute;
     top: 0.9rem;
     right: 0.9rem;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 999px;
     display: grid;
     place-items: center;
@@ -151,15 +151,15 @@ const { projects } = Astro.props;
   }
 
   .project-modal-link:hover {
-    background: rgba(220, 38, 38, 0.2);
-    border-color: rgba(220, 38, 38, 0.28);
+    background: color-mix(in srgb, var(--color-accent), transparent 80%);
+    border-color: color-mix(in srgb, var(--color-accent), transparent 72%);
     transform: translateY(-1px);
   }
 
   .project-modal-link:focus-visible,
   .project-modal-close:focus-visible,
   .project-modal-nav:focus-visible {
-    outline: 2px solid rgba(220, 38, 38, 0.28);
+    outline: 2px solid color-mix(in srgb, var(--color-accent), transparent 72%);
     outline-offset: 3px;
   }
 </style>
@@ -180,6 +180,7 @@ const { projects } = Astro.props;
 
     let activeProjectIndex = 0;
     let activeImageIndex = 0;
+    let previousFocus: HTMLElement | null = null;
 
     const openActiveProject = () => {
       const project = projects[activeProjectIndex];
@@ -224,15 +225,19 @@ const { projects } = Astro.props;
       activeProjectIndex = projectIndex;
       activeImageIndex = 0;
       renderModal();
+      previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       modal?.removeAttribute('hidden');
       modal?.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      (modal?.querySelector('.project-modal-close') as HTMLElement | null)?.focus();
     };
 
     const closeModal = () => {
       modal?.setAttribute('hidden', '');
       modal?.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      previousFocus?.focus();
+      previousFocus = null;
     };
 
     const goToImage = (delta: number) => {
@@ -265,6 +270,25 @@ const { projects } = Astro.props;
 
     document.addEventListener('keydown', (event) => {
       if (modal?.hasAttribute('hidden')) {
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const focusable = modal?.querySelectorAll<HTMLElement>(
+          'button, a, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable || focusable.length === 0) {
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
         return;
       }
 

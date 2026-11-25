@@ -85,13 +85,14 @@ const navItems: NavItem[] = [
             <li class="flex-1 md:flex-none">
               <a
                 href={item.href}
-                class="flex flex-col items-center gap-1 text-accent transition-colors text-xs md:text-base relative group"
+                class="flex flex-col items-center justify-center gap-1 text-accent transition-colors text-xs md:text-base relative group min-h-11 md:min-h-0"
               >
                 <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all duration-300 scale-0 opacity-0 nav-indicator hidden md:block" />
                 <span class="md:hidden flex items-center justify-center w-6 h-6">
                   <Icon 
                     name={item.icon} 
                     class="nav-icon w-full h-full text-accent/50 group-hover:text-accent transition-colors duration-300" 
+                    aria-hidden="true"
                   />
                 </span>
                 <span class="hidden md:inline-block">{item.label}</span>
@@ -197,7 +198,6 @@ const navItems: NavItem[] = [
     /* Hiding bottom bar while scroling on mobile */
     #main-nav {
       /* Force Hardware Acceleration (Fixes the white flash) */
-      will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       /* Force it into its own GPU layer permanently */
@@ -221,12 +221,10 @@ const navItems: NavItem[] = [
 
     /* Hiding theme-toggle while scroling on mobile */
     #theme-toggle-wrapper {
-      will-change: transform;
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     #language-toggle-wrapper {
-      will-change: transform;
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -247,7 +245,7 @@ const navItems: NavItem[] = [
 
   nav a:not(.active):hover span {
     transform: scale(0.95);
-    text-shadow: 0 0 15px var(--color-accent-60);
+    text-shadow: 0 0 15px color-mix(in srgb, var(--color-accent), transparent 40%);
   }
   
   nav a:not(.active):hover .nav-icon {
@@ -319,7 +317,7 @@ const navItems: NavItem[] = [
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
         targetElement.scrollIntoView({
-          behavior: "smooth",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         });
       }
     });
