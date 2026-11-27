@@ -97,6 +97,7 @@ export default {
         descriptions: {
             "portfolio": "My personal portfolio, built with Astro and Tailwind CSS.",
             "Retro-Car-Racing": "A 2D car racing game built with Python and PyGame, inspired by the classic \"Brick Game Classic Car Race\".",
+            "la_cosecha": "Inventory and sales API with a web store for managing products, stock, users, roles, and Excel imports.",
             "TaskManagerIA": "A task manager with AI-assisted features.",
             "CanchasSinteticas": "A management platform for a synthetic sports fields business.",
             "reto_unidad1_edwin_munoz": "A set of solved exercises for the \"Data Science & Data Engineering Fundamentals\" course by Dev Senior Code.",

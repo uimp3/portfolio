@@ -13,6 +13,7 @@ export const PROJECT_FOLDER_MAP: Record<string, string> = {
   TaskManagerIA: "TaskManagerIA",
   CanchasSinteticas: "CanchasSinteticas",
   reto_unidad1_edwin_munoz: "RetoUnidad1",
+  la_cosecha: "la_cosecha",
 };
 
 export const humanize = (name: string) =>

@@ -6,6 +6,7 @@ export const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
 const FEATURED_REPOS = [
   // "portfolio",
   "ecomindala-coffee-traceability-case-study",
+  "la_cosecha",
   "Retro-Car-Racing",
   // "TaskManagerIA",
   // "CanchasSinteticas",
@@ -31,6 +32,20 @@ interface ProjectsLocale {
  */
 export const getProjectCards = async (locale: ProjectsLocale): Promise<ProjectCardData[]> => {
   const repos = await fetchFeaturedRepos(GITHUB_USERNAME, FEATURED_REPOS);
+  const hasLaCosecha = repos.some((repo) => repo.name.toLowerCase() === "la_cosecha");
+
+  if (!hasLaCosecha) {
+    repos.push({
+      name: "la_cosecha",
+      description: "Inventory and sales API with a web store",
+      html_url: "https://github.com/uimp3/la_cosecha",
+      language: "Python",
+      topics: ["fastapi", "postgresql", "inventory", "sales"],
+      stargazers_count: 0,
+      fork: false,
+      archived: false,
+    });
+  }
 
   return repos
     .map((repo) => {
