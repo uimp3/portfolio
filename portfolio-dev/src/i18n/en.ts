@@ -71,7 +71,7 @@ export default {
                 "role": "Full Stack Developer",
                 "period": "Oct 2024 - Nov 2025",
                 "type": "Full time",
-                "description": "Automated coffee reception and transformation processes, reducing operational times by approximately 50%. Designed and developed an inventory management and coffee traceability system using Django. Reduced manual inventory errors by approximately 30%. Participated in development of the company's virtual store.",
+                "description": "Designed and built an inventory management and coffee traceability system with Django, covering reception and transformation processes. Automated operational workflows and contributed to the company's virtual store.",
                 "skills": ["Python", "Django", "Django REST Framework", "PostgreSQL", "Git", "Automation"]
             }
         ]

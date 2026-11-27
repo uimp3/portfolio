@@ -1,0 +1,123 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Employer {
+  company: string;
+  role: string;
+  period: string;
+  type: string;
+  description: string;
+  skills: string[];
+}
+
+interface LocaleData {
+  career: {
+    title: string;
+    subtitle: string;
+    employers: Employer[];
+  };
+}
+
+const { locale } = Astro.props as { locale: LocaleData };
+const employers = locale.career.employers;
+---
+
+<section id="career" class="section-container overflow-hidden">
+  <div class="container mx-auto">
+    <div class="career-header mb-16">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-maintext mb-2 flex items-center gap-4">
+        <span class="text-accent">/</span> {locale.career.title}
+      </h2>
+      <p class="text-subtext font-body text-sm max-w-md">
+        {locale.career.subtitle}
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      {employers.map((employer) => (
+        <article class="career-card group rounded-2xl border border-accent/10 bg-accent/5 p-6 transition-colors duration-300 hover:border-accent/40 hover:bg-accent/10 md:p-8">
+          <div class="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
+            <h3 class="text-maintext font-heading text-lg font-bold">
+              {employer.role}
+            </h3>
+            <p class="text-subtext font-body text-xs uppercase tracking-[0.2em]">
+              {employer.period}
+            </p>
+          </div>
+
+          <p class="mt-1 flex items-center gap-2 text-sm text-accent">
+            <Icon name="mdi:office-building-outline" class="h-4 w-4" aria-hidden="true" />
+            <span class="font-medium">{employer.company}</span>
+            <span class="text-subtext font-body">· {employer.type}</span>
+          </p>
+
+          <p class="mt-4 max-w-3xl text-subtext font-body text-sm leading-relaxed">
+            {employer.description}
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {employer.skills.map((skill) => (
+              <span class="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Initial state only when JS is available to reveal it */
+  :global(html.js) .career-header {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(html.js) .career-card {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .career-header.reveal,
+  .career-card.reveal {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1);
+  }
+</style>
+
+<script>
+  function revealCareer() {
+    const header = document.querySelector('.career-header');
+    const cards = document.querySelectorAll('.career-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const target = entry.target as HTMLElement;
+
+        if (target.classList.contains('career-card')) {
+          const index = Array.from(cards).indexOf(target);
+          setTimeout(() => target.classList.add('reveal'), index * 100);
+        } else {
+          target.classList.add('reveal');
+        }
+
+        observer.unobserve(target);
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -10px 0px'
+    });
+
+    if (header) observer.observe(header);
+    cards.forEach((card) => observer.observe(card));
+  }
+
+  window.addEventListener('load', revealCareer);
+  document.addEventListener('astro:after-swap', revealCareer);
+</script>

@@ -35,6 +35,11 @@ const navItems: NavItem[] = [
     icon: `mdi:home`,
   },
   {
+    label: locale.nav.career,
+    href: "#career",
+    icon: `mdi:briefcase-outline`,
+  },
+  {
     label: locale.nav.projects,
     href: "#projects",
     icon: `mdi:computer`,
@@ -214,14 +219,6 @@ const navItems: NavItem[] = [
       background-clip: padding-box;
     }
 
-    #main-nav.nav-hidden {
-      /* transform: translateY(110%) !important; */
-      transform: translate3d(0, 110%, 0) !important;
-      
-      /* Optional: Turn off blur when hidden to save GPU cycles */
-      backdrop-filter: blur(0px);
-    }
-
     /* Hiding theme-toggle while scroling on mobile */
     #theme-toggle-wrapper {
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -229,15 +226,6 @@ const navItems: NavItem[] = [
 
     #language-toggle-wrapper {
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Slide the button UP out of view */
-    #theme-toggle-wrapper.theme-hidden {
-      transform: translateY(-150%) !important;
-    }
-
-    #language-toggle-wrapper.theme-hidden {
-      transform: translateY(-150%) !important;
     }
   }
 

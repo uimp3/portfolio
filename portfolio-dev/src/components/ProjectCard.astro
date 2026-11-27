@@ -30,11 +30,11 @@ const galleryAriaLabelText = galleryAriaLabel.replace("{name}", humanize(project
   {cover && (
     <button
       type="button"
-      class="project-gallery mb-5 overflow-hidden rounded-2xl border border-accent/15 bg-mainbg/70 text-left"
+      class="project-gallery mb-5 overflow-hidden rounded-2xl border border-accent/15 bg-background/70 text-left"
       data-gallery-trigger
       aria-label={galleryAriaLabelText}
     >
-      <div class="gallery-main relative aspect-16/10 overflow-hidden bg-surface/80">
+      <div class="gallery-main relative aspect-16/10 overflow-hidden bg-background/80">
         <img
           src={cover.src}
           alt={cover.alt}

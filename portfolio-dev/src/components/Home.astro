@@ -28,8 +28,8 @@ const { locale } = Astro.props as { locale: LocaleData };
 <section id="home" class="hero">
                 <div class="hero-content ">
                     <div class="portrait-container ">
-                        <Image src={portraitLight} alt={locale.hero.portraitAlt} class="portrait-light" loading="lazy" decoding="async"/>
-                        <Image src={portraitDark} alt={locale.hero.portraitAlt} class="portrait-dark" loading="lazy" decoding="async"/>
+                        <Image src={portraitLight} alt={locale.hero.portraitAlt} class="portrait-light" loading="eager" fetchpriority="high" decoding="async"/>
+                        <Image src={portraitDark} alt={locale.hero.portraitAlt} class="portrait-dark" loading="eager" fetchpriority="high" decoding="async"/>
                     </div>
 
                     <div class="hero-text">

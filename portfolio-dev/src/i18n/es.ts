@@ -66,7 +66,7 @@ export default {
                 "role": "Desarrollador Full Stack",
                 "period": "Oct 2024 - Nov 2025",
                 "type": "Tiempo completo",
-                "description": "Automaticé los procesos de recepción y transformación del café, reduciendo los tiempos operativos aproximadamente en un 50%. Diseñé y desarrollé un sistema de gestión de inventarios y trazabilidad del café utilizando Django. Reduje los errores manuales en el inventario en aproximadamente un 30%. Participé en el desarrollo de la tienda virtual de la empresa.",
+                "description": "Diseñé y construí un sistema de gestión de inventarios y trazabilidad del café con Django, cubriendo los procesos de recepción y transformación. Automaticé flujos operativos y participé en el desarrollo de la tienda virtual de la empresa.",
                 "skills": ["Python", "Django", "Django REST Framework", "PostgreSQL", "Git", "Automatización"]
             }
         ]
