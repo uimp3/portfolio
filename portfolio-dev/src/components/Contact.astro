@@ -6,16 +6,21 @@ interface SocialLink {
   url: string;
   icon: string;
   showInContact: boolean;
+  hint?: string;
 }
 
 interface LocaleData {
   home: {
     name: string;
+    resumeUrl: string;
     socials: SocialLink[];
   };
   contact: {
     title: string;
     subtitle: string;
+    availability: string;
+    resumeLabel: string;
+    resumeHint: string;
   };
   footer: {
     copyright: string;
@@ -26,6 +31,7 @@ interface LocaleData {
 }
 
 const { locale } = Astro.props as { locale: LocaleData };
+const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
 ---
 
 <section id="contact" class="pt-12 md:pt-20 pb-5 md:pb-5 px-12">
@@ -41,6 +47,25 @@ const { locale } = Astro.props as { locale: LocaleData };
         <p class="text-subtext font-body text-sm max-w-md">
           {locale.contact.subtitle}
         </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent">
+            <span class="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true"></span>
+            {locale.contact.availability}
+          </span>
+
+          <a
+            href={resumeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+            class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-background transition-transform duration-200 hover:scale-[1.03]"
+          >
+            <Icon name="mdi:file-download-outline" class="h-4 w-4" aria-hidden="true" />
+            {locale.contact.resumeLabel}
+            <span class="text-[10px] font-normal uppercase tracking-wide opacity-70">{locale.contact.resumeHint}</span>
+          </a>
+        </div>
       </div>
 
       <div
@@ -60,7 +85,12 @@ const { locale } = Astro.props as { locale: LocaleData };
                 href={social.url}
                 target={social.name === "Email" ? "_self" : "_blank"}
                 rel={social.name === "Email" ? undefined : "noopener noreferrer"}
-                class="contact-card opacity-0 group p-8 bg-accent/5 border border-accent/10 rounded-2xl hover:border-accent/40 hover:bg-accent/10 transition-all duration-300"
+                class:list={[
+                  "contact-card group p-8 rounded-2xl transition-all duration-300",
+                  social.name === "Email"
+                    ? "bg-accent/15 border-2 border-accent/50 hover:border-accent/70 hover:bg-accent/20"
+                    : "bg-accent/5 border border-accent/10 hover:border-accent/40 hover:bg-accent/10",
+                ]}
               >
                 <Icon
                   name={social.icon}
@@ -69,7 +99,7 @@ const { locale } = Astro.props as { locale: LocaleData };
                 />
                 <h3 class="text-maintext font-bold mb-1">{social.name}</h3>
                 <p class="text-subtext text-xs truncate px-2">
-                  {social.url.replace("https://", "").replace("mailto:", "")}
+                  {social.hint ?? social.url.replace("https://", "").replace("mailto:", "")}
                 </p>
               </a>
             ))
@@ -88,16 +118,14 @@ const { locale } = Astro.props as { locale: LocaleData };
             {locale.footer.builtWith}
           </p>
           <div class="flex items-center gap-1 order-3">
-            <span class="text-subtext text-sm font-body"
-              >{locale.footer.sourceCode}</span
-            >
             <a
               href={locale.footer.repo}
               target="_blank"
               rel="noopener noreferrer"
               class="flex items-center gap-1 text-subtext text-sm font-body hover:text-accent transition-colors"
-            > GitHub
-              <Icon name="mdi:github" class="w-4 h-4" />
+            >
+              {locale.footer.sourceCode}
+              <Icon name="mdi:github" class="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -107,15 +135,17 @@ const { locale } = Astro.props as { locale: LocaleData };
 </section>
 
 <style>
-  /* Header & Footer Initial State */
-  .contact-header,
-  .contact-footer {
+  /* Header & Footer Initial State (only when JS can reveal them) */
+  :global(html.js) .contact-header,
+  :global(html.js) .contact-footer {
+    opacity: 0;
     transform: translateY(20px);
     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* Cards Initial State */
-  .contact-card {
+  :global(html.js) .contact-card {
+    opacity: 0;
     transform: translateY(20px) scale(0.95);
     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }

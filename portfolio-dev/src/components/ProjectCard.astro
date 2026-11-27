@@ -7,52 +7,61 @@ interface Props {
   project: ProjectCardData;
   index: number;
   galleryLabel: string;
-  galleryCount: string;
+  galleryAriaLabel: string;
+  repoLabel: string;
+  repoAriaLabel: string;
 }
 
-const { project, index, galleryLabel, galleryCount } = Astro.props;
+const { project, index, galleryLabel, galleryAriaLabel, repoLabel, repoAriaLabel } = Astro.props;
+
+const cover = project.gallery[0];
+const repoAriaLabelText = repoAriaLabel.replace("{name}", humanize(project.name));
+const galleryAriaLabelText = galleryAriaLabel.replace("{name}", humanize(project.name));
 ---
 
 <article
-  class="project-card opacity-0 group flex flex-col p-6 rounded-2xl bg-accent/5 border border-accent/10 hover:border-accent/40 hover:bg-accent/10 transition-all duration-300 cursor-pointer"
+  class="project-card group flex flex-col p-6 rounded-2xl bg-accent/5 border border-accent/10 hover:border-accent/40 hover:bg-accent/10 transition-all duration-300 cursor-pointer"
   data-project-index={index}
   data-project-url={project.htmlUrl}
   tabindex="0"
+  role="link"
+  aria-label={repoAriaLabelText}
 >
-  <button
-    type="button"
-    class="project-gallery mb-5 overflow-hidden rounded-2xl border border-accent/15 bg-mainbg/70 text-left"
-    data-gallery-trigger
-    aria-label={`${galleryLabel} ${humanize(project.name)}`}
-  >
-    <div class="gallery-main relative aspect-16/10 overflow-hidden bg-surface/80">
-      <img
-        src={project.gallery[0].src}
-        alt={project.gallery[0].alt}
-        width="800"
-        height="500"
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-contain"
-      />
-      <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.3em] text-white/80 font-semibold">
-            {galleryLabel}
-          </p>
-          <p class="text-xs text-white/70 mt-1">{galleryCount}</p>
-        </div>
-        <div class="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-white/90">
-          <Icon name="mdi:image-multiple-outline" class="w-4 h-4" aria-hidden="true" />
-          <span>{project.gallery.length}</span>
+  {cover && (
+    <button
+      type="button"
+      class="project-gallery mb-5 overflow-hidden rounded-2xl border border-accent/15 bg-mainbg/70 text-left"
+      data-gallery-trigger
+      aria-label={galleryAriaLabelText}
+    >
+      <div class="gallery-main relative aspect-16/10 overflow-hidden bg-surface/80">
+        <img
+          src={cover.src}
+          alt={cover.alt}
+          width="800"
+          height="500"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-contain"
+        />
+        <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.3em] text-white/80 font-semibold">
+              {galleryLabel}
+            </p>
+          </div>
+          <div class="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-white/90">
+            <Icon name="mdi:image-multiple-outline" class="w-4 h-4" aria-hidden="true" />
+            <span>{project.gallery.length}</span>
+          </div>
         </div>
       </div>
-    </div>
-  </button>
+    </button>
+  )}
 
   <div class="mb-3 flex items-start justify-between gap-4">
-    <h3 class="text-maintext font-heading font-bold text-lg">
+    <h3 class="text-maintext font-heading font-bold text-lg break-words min-w-0">
       {humanize(project.name)}
     </h3>
     <a
@@ -60,10 +69,10 @@ const { project, index, galleryLabel, galleryCount } = Astro.props;
       target="_blank"
       rel="noopener noreferrer"
       class="inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-[11px] font-medium text-accent transition-colors hover:bg-accent/20"
-      aria-label={`Open ${humanize(project.name)} repository`}
+      aria-label={repoAriaLabelText}
     >
       <Icon name="mdi:open-in-new" class="w-4 h-4" aria-hidden="true" />
-      <span>Repo</span>
+      <span>{repoLabel}</span>
     </a>
   </div>
 
@@ -81,8 +90,8 @@ const { project, index, galleryLabel, galleryCount } = Astro.props;
 </article>
 
 <style>
-  /* Cards Initial State */
-  .project-card {
+  /* Cards Initial State (only when JS can reveal them) */
+  :global(html.js) .project-card {
     opacity: 0;
     transform: translateY(20px) scale(0.95);
     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);

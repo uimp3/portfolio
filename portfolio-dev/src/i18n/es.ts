@@ -6,7 +6,7 @@ export default {
         "intro": "Ingeniero de Sistemas apasionado por el desarrollo backend y la creación de soluciones escalables. Especializado en Python, Django y desarrollo Full Stack con un enfoque en la automatización y la transformación digital.",
         "introHtml": "Ingeniero de Sistemas apasionado por el <span class='text-white font-bold'>desarrollo backend</span>, la <span class='text-white font-bold'>IA</span> y la creación de <span class='text-white font-bold'>soluciones escalables</span>. Especializado en Python, Django y desarrollo Full Stack.",
         "webpageTitle": "Edwin Muñoz - Ingeniero de Sistemas",
-        "resumeUrl": "https://example-files.online-convert.com/document/pdf/example.pdf",
+        "resumeUrl": "cv/Edwin-Munoz-CV.pdf",
 
         "_comment": "Agrega tus enlaces sociales a continuación. Deja el 'url' vacío para ocultar el icono. Establece 'showInContact' en true o false para controlar si aparece en la sección de Contacto.",
         "socials": [
@@ -14,13 +14,15 @@ export default {
                 "name": "GitHub",
                 "url": "https://github.com/uimp3",
                 "icon": "mdi:github",
-                "showInContact": true
+                "showInContact": true,
+                "hint": "Explora mis repositorios"
             },
             {
                 "name": "LinkedIn",
                 "url": "https://linkedin.com/in/edmdev",
                 "icon": "mdi:linkedin",
-                "showInContact": true
+                "showInContact": true,
+                "hint": "Conecta o escríbeme"
             },
             {
                 "name": "Email",
@@ -29,10 +31,11 @@ export default {
                 "showInContact": true
             },
             {
-                "name": "Whatsapp",
+                "name": "WhatsApp",
                 "url": "https://wa.link/5qqplp",
                 "icon": "mdi:whatsapp",
-                "showInContact": true
+                "showInContact": true,
+                "hint": "Envíame un mensaje"
             }
         ]
     },
@@ -41,12 +44,16 @@ export default {
         career: "Carrera",
         projects: "Proyectos",
         tech: "Tecnologías",
-        contact: "Contacto"
+        contact: "Contacto",
+        switchLanguage: "Cambiar a inglés",
+        themeToLight: "Cambiar al tema claro",
+        themeToDark: "Cambiar al tema oscuro"
     },
     hero: {
         name: "Edwin Muñoz",
         title: "Ingeniero de Sistemas",
         subtitle: "Desarrollador Backend | IA | Python",
+        portraitAlt: "Retrato de Edwin Muñoz",
         title1: "Sobre mí",
         text: "Ingeniero de Sistemas con experiencia en desarrollo backend y full stack enfocado en automatización de procesos empresariales, optimización de operaciones y transformación digital. Sólidos conocimientos en Python, Django REST Framework, Spring Boot, Angular, PostgreSQL, Docker y desarrollo de API REST, con fuerte interés en arquitectura de software escalable y herramientas de desarrollo impulsadas por inteligencia artificial."
     },
@@ -68,8 +75,20 @@ export default {
     projects: {
         title: "Proyectos",
         subtitle: "Una selección de mis proyectos recientes",
-        galleryLabel: "Galería",
-        galleryCount: "Varias imágenes",
+        galleryLabel: "Capturas",
+        galleryAriaLabel: "Abrir la galería de capturas de {name}",
+        repoLabel: "Código",
+        repoAriaLabel: "Abrir el repositorio de {name} en GitHub",
+        emptyState: "No se pudieron cargar los proyectos destacados desde GitHub.",
+        emptyStateCta: "Ver mis proyectos en GitHub",
+        screenshotAlt: "Captura {index} de {name}",
+        modal: {
+            close: "Cerrar galería",
+            prev: "Imagen anterior",
+            next: "Imagen siguiente",
+            openProject: "Abrir proyecto",
+            counter: "Captura {current} de {total}",
+        },
         descriptions: {
             "portfolio": "Mi portafolio personal, construido con Astro y Tailwind CSS.",
             "Retro-Car-Racing": "Un juego de carreras de autos 2D creado con Python y la biblioteca PyGame, inspirado en el clásico \"Brick Game Classic Car Race\".",
@@ -137,7 +156,10 @@ export default {
 
     contact: {
         title: "Contacto",
-        subtitle: "Ponte en contacto conmigo",
+        subtitle: "Elige el canal que prefieras.",
+        availability: "Abierto a nuevas oportunidades",
+        resumeLabel: "Descargar CV",
+        resumeHint: "PDF",
         whatsapp: "https://wa.link/5qqplp",
         email: "edwindanilo1110@gmail.com",
         linkedin: "https://www.linkedin.com/in/edmdev",
@@ -147,7 +169,7 @@ export default {
     footer: {
         copyright: "© 2026 Edwin Muñoz. Todos los derechos reservados",
         builtWith: "Construido con Astro y Tailwind CSS",
-        sourceCode: "Código fuente disponible en",
+        sourceCode: "Ver el código en GitHub",
         repo: "https://github.com/uimp3/portfolio"
     }
 };

@@ -20,17 +20,29 @@ export const fetchFeaturedRepos = async (
   try {
     const res = await fetch(
       `https://api.github.com/users/${username}/repos?sort=updated&per_page=100`,
-      { headers: { Accept: "application/vnd.github+json" } }
+      {
+        headers: { Accept: "application/vnd.github+json" },
+        // Never let a hanging GitHub API stall the build.
+        signal: AbortSignal.timeout(10_000),
+      }
     );
 
     if (!res.ok) {
       return [];
     }
 
-    const data: GithubRepo[] = await res.json();
+    const data: unknown = await res.json();
+
+    if (!Array.isArray(data)) {
+      return [];
+    }
 
     return featuredRepoNames
-      .map((name) => data.find((repo) => repo.name.toLowerCase() === name.toLowerCase()))
+      .map((name) =>
+        (data as GithubRepo[]).find(
+          (repo) => repo?.name?.toLowerCase() === name.toLowerCase()
+        )
+      )
       .filter((repo): repo is GithubRepo => Boolean(repo));
   } catch {
     return [];

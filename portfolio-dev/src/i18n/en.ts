@@ -6,7 +6,7 @@ export default {
         "intro": "Systems Engineer passionate about backend development and building scalable solutions. Specialized in Python, Django, and Full Stack development with focus on automation and digital transformation.",
         "introHtml": "Systems Engineer passionate about <span class='text-white font-bold'>backend development</span>, <span class='text-white font-bold'>AI</span>, and building <span class='text-white font-bold'>scalable solutions</span>. Specialized in Python, Django, and Full Stack development.",
         "webpageTitle": "Edwin Muñoz - Systems Engineer",
-        "resumeUrl": "https://example-files.online-convert.com/document/pdf/example.pdf",
+        "resumeUrl": "cv/Edwin-Munoz-CV.pdf",
 
         "_comment": "Add your social links below. Leave the 'url' empty to hide the icon. Set 'showInContact' to true or false to control if it appears in the Contact section.",
         "socials": [
@@ -14,13 +14,15 @@ export default {
                 "name": "GitHub",
                 "url": "https://github.com/uimp3",
                 "icon": "mdi:github",
-                "showInContact": true
+                "showInContact": true,
+                "hint": "Browse my repositories"
             },
             {
                 "name": "LinkedIn",
                 "url": "https://linkedin.com/in/edmdev",
                 "icon": "mdi:linkedin",
-                "showInContact": true
+                "showInContact": true,
+                "hint": "Connect or message"
             },
             {
                 "name": "Email",
@@ -29,17 +31,19 @@ export default {
                 "showInContact": true
             },
             {
-                "name": "Whatsapp",
+                "name": "WhatsApp",
                 "url": "https://wa.link/5qqplp",
                 "icon": "mdi:whatsapp",
-                "showInContact": true
+                "showInContact": true,
+                "hint": "Send me a message"
             }
         ]
     },
     hero: {
         name: "Edwin Muñoz",
         title: "Systems Engineer",
-        subtitle: "Backend Developer | AI | Python"
+        subtitle: "Backend Developer | AI | Python",
+        portraitAlt: "Portrait of Edwin Muñoz"
     },
     
     nav: {
@@ -47,7 +51,10 @@ export default {
         career: "Career",
         projects: "Projects",
         tech: "Technologies",
-        contact: "Contact"
+        contact: "Contact",
+        switchLanguage: "Switch to Spanish",
+        themeToLight: "Switch to light theme",
+        themeToDark: "Switch to dark theme"
     },
 
     // about: {
@@ -73,8 +80,20 @@ export default {
     projects: {
         title: "Projects",
         subtitle: "A selection of my recent projects",
-        galleryLabel: "Gallery",
-        galleryCount: "Multiple images",
+        galleryLabel: "Screenshots",
+        galleryAriaLabel: "Open the screenshot gallery for {name}",
+        repoLabel: "Code",
+        repoAriaLabel: "Open the {name} repository on GitHub",
+        emptyState: "Featured projects couldn't load from GitHub.",
+        emptyStateCta: "Browse my projects on GitHub",
+        screenshotAlt: "Screenshot {index} of {name}",
+        modal: {
+            close: "Close gallery",
+            prev: "Previous image",
+            next: "Next image",
+            openProject: "Open project",
+            counter: "Screenshot {current} of {total}",
+        },
         descriptions: {
             "portfolio": "My personal portfolio, built with Astro and Tailwind CSS.",
             "Retro-Car-Racing": "A 2D car racing game built with Python and PyGame, inspired by the classic \"Brick Game Classic Car Race\".",
@@ -143,7 +162,10 @@ export default {
 
     contact: {
         title: "Contact",
-        subtitle: "Get in touch with me",
+        subtitle: "Pick the channel that suits you.",
+        availability: "Open to new opportunities",
+        resumeLabel: "Download CV",
+        resumeHint: "PDF",
         whatsapp: "https://wa.link/5qqplp",
         email: "edwindanilo1110@gmail.com",
         linkedin: "https://www.linkedin.com/in/edmdev",
@@ -152,7 +174,7 @@ export default {
     footer: {
         copyright: "© 2026 Edwin Muñoz. All rights reserved.",
         builtWith: "Built with Astro and Tailwind CSS.",
-        sourceCode: "Source code available on",
+        sourceCode: "View the source on GitHub",
         repo: "https://github.com/uimp3/portfolio"
     }
 };

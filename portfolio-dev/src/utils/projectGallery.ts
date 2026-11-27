@@ -61,7 +61,11 @@ const toAssetSrc = (asset: unknown): string => {
  * Resolves the ordered screenshot gallery for a given repo, using PROJECT_FOLDER_MAP
  * to find its assets folder when the repo name and folder name differ.
  */
-export const getProjectGallery = (repoName: string, projectName: string): GalleryImage[] => {
+export const getProjectGallery = (
+  repoName: string,
+  projectName: string,
+  altTemplate = "{name} screenshot {index}"
+): GalleryImage[] => {
   const folderName = PROJECT_FOLDER_MAP[repoName] || repoName;
   const folderMarker = `/projects/${folderName}/`;
 
@@ -70,7 +74,9 @@ export const getProjectGallery = (repoName: string, projectName: string): Galler
     .sort(([leftPath], [rightPath]) => leftPath.localeCompare(rightPath))
     .map(([, asset], index) => ({
       src: toAssetSrc(asset),
-      alt: `${humanize(projectName)} screenshot ${index + 1}`,
+      alt: altTemplate
+        .replace("{name}", humanize(projectName))
+        .replace("{index}", String(index + 1)),
     }))
     .filter((image) => Boolean(image.src));
 };

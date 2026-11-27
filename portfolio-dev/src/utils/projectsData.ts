@@ -2,6 +2,7 @@ import { fetchFeaturedRepos } from "./projectGithub";
 import { getProjectGallery, type GalleryImage } from "./projectGallery";
 
 const GITHUB_USERNAME = "uimp3";
+export const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`;
 const FEATURED_REPOS = [
   // "portfolio",
   "ecomindala-coffee-traceability-case-study",
@@ -21,6 +22,7 @@ export interface ProjectCardData {
 
 interface ProjectsLocale {
   descriptions: Record<string, string>;
+  screenshotAlt: string;
 }
 
 /**
@@ -30,17 +32,20 @@ interface ProjectsLocale {
 export const getProjectCards = async (locale: ProjectsLocale): Promise<ProjectCardData[]> => {
   const repos = await fetchFeaturedRepos(GITHUB_USERNAME, FEATURED_REPOS);
 
-  return repos.map((repo) => {
-    const tags = repo.topics.length ? repo.topics : repo.language ? [repo.language] : [];
-    const description = locale.descriptions[repo.name] || repo.description || "";
-    const gallery = getProjectGallery(repo.name, repo.name);
+  return repos
+    .map((repo) => {
+      const tags = repo.topics.length ? repo.topics : repo.language ? [repo.language] : [];
+      const description = locale.descriptions[repo.name] || repo.description || "";
+      const gallery = getProjectGallery(repo.name, repo.name, locale.screenshotAlt);
 
-    return {
-      name: repo.name,
-      description,
-      tags,
-      htmlUrl: repo.html_url,
-      gallery,
-    };
-  });
+      return {
+        name: repo.name,
+        description,
+        tags,
+        htmlUrl: repo.html_url,
+        gallery,
+      };
+    })
+    // A repo without screenshots would render a broken card: skip it rather than crash.
+    .filter((project) => project.gallery.length > 0);
 };

@@ -1,8 +1,30 @@
 ---
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
-<script define:vars={{ baseUrl: import.meta.env.BASE_URL }}>
-  const browserLanguage = (navigator.language || navigator.languages?.[0] || '').toLowerCase();
-  const locale = browserLanguage.startsWith('en') ? 'en' : 'es';
-  window.location.replace(`${baseUrl}${locale}`);
-</script>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Edwin Muñoz — Portfolio</title>
+        <noscript>
+            <meta http-equiv="refresh" content={`0; url=${baseUrl}en/`} />
+        </noscript>
+    </head>
+    <body>
+        <noscript>
+            <p>
+                This page uses JavaScript to pick your language. If you are not
+                redirected, continue in
+                <a href={`${baseUrl}en/`}>English</a> or
+                <a href={`${baseUrl}es/`} lang="es">Español</a>.
+            </p>
+        </noscript>
+        <script define:vars={{ baseUrl }}>
+            const browserLanguage = (navigator.language || navigator.languages?.[0] || '').toLowerCase();
+            const locale = browserLanguage.startsWith('en') ? 'en' : 'es';
+            window.location.replace(`${baseUrl}${locale}`);
+        </script>
+    </body>
+</html>

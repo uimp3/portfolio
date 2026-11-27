@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import portraitLight from "../assets/lightPortrait.jpeg";
 import portraitDark from "../assets/portrait.jpeg";
 
@@ -12,7 +13,9 @@ interface SocialLink {
 
 interface LocaleData {
   hero: {
+    name: string;
     subtitle: string;
+    portraitAlt: string;
   };
   home: {
     intro: string;
@@ -21,26 +24,16 @@ interface LocaleData {
 }
 
 const { locale } = Astro.props as { locale: LocaleData };
-
-const getSocialIcon = (name: string): string => {
-  const iconMap: Record<string, string> = {
-    GitHub: "fa-brands fa-github",
-    LinkedIn: "fa-brands fa-linkedin",
-    Email: "fa-solid fa-envelope",
-    Whatsapp: "fa-brands fa-whatsapp"
-  };
-  return iconMap[name] || "fa-solid fa-link";
-};
 ---
 <section id="home" class="hero">
                 <div class="hero-content ">
                     <div class="portrait-container ">
-                        <Image src={portraitLight} alt="Portrait of Edwin Muñoz" class="portrait-light" loading="lazy" decoding="async"/>
-                        <Image src={portraitDark} alt="Portrait of Edwin Muñoz" class="portrait-dark" loading="lazy" decoding="async"/>
+                        <Image src={portraitLight} alt={locale.hero.portraitAlt} class="portrait-light" loading="lazy" decoding="async"/>
+                        <Image src={portraitDark} alt={locale.hero.portraitAlt} class="portrait-dark" loading="lazy" decoding="async"/>
                     </div>
 
                     <div class="hero-text">
-                        <h1>Edwin Muñoz</h1>
+                        <h1>{locale.hero.name}</h1>
 
                         <p class="hero-subtitle">
                             {locale.hero.subtitle}
@@ -59,7 +52,7 @@ const getSocialIcon = (name: string): string => {
                                         rel={social.name === 'Email' ? undefined : 'noopener noreferrer'}
                                         aria-label={social.name}
                                     >
-                                        <i class={getSocialIcon(social.name)} aria-hidden="true"></i>
+                                        <Icon name={social.icon} class="text-[1.1rem]" aria-hidden="true" />
                                     </a>
                                 ) : null
                             ))}

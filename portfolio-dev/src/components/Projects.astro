@@ -1,5 +1,5 @@
 ---
-import { getProjectCards } from "../utils/projectsData";
+import { getProjectCards, GITHUB_PROFILE_URL } from "../utils/projectsData";
 import ProjectCard from "./ProjectCard.astro";
 import ProjectModal from "./ProjectModal.astro";
 
@@ -8,7 +8,19 @@ interface LocaleData {
     title: string;
     subtitle: string;
     galleryLabel: string;
-    galleryCount: string;
+    galleryAriaLabel: string;
+    repoLabel: string;
+    repoAriaLabel: string;
+    emptyState: string;
+    emptyStateCta: string;
+    screenshotAlt: string;
+    modal: {
+      close: string;
+      prev: string;
+      next: string;
+      openProject: string;
+      counter: string;
+    };
     descriptions: Record<string, string>;
   };
 }
@@ -35,18 +47,34 @@ const projectCards = await getProjectCards(locale.projects);
           project={project}
           index={index}
           galleryLabel={locale.projects.galleryLabel}
-          galleryCount={locale.projects.galleryCount}
+          galleryAriaLabel={locale.projects.galleryAriaLabel}
+          repoLabel={locale.projects.repoLabel}
+          repoAriaLabel={locale.projects.repoAriaLabel}
         />
       ))}
     </div>
+
+    {projectCards.length === 0 && (
+      <div class="rounded-2xl border border-accent/10 bg-accent/5 p-10 text-center">
+        <p class="text-subtext font-body text-sm">{locale.projects.emptyState}</p>
+        <a
+          href={GITHUB_PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-full border border-accent/20 bg-accent/10 text-sm font-medium text-accent transition-colors hover:bg-accent/20"
+        >
+          {locale.projects.emptyStateCta}
+        </a>
+      </div>
+    )}
   </div>
 </section>
 
-<ProjectModal projects={projectCards} />
+<ProjectModal projects={projectCards} labels={locale.projects.modal} />
 
 <style>
-  /* Header Initial State */
-  .project-header {
+  /* Header Initial State (only when JS can reveal it) */
+  :global(html.js) .project-header {
     opacity: 0;
     transform: translateY(20px) scale(0.95);
     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
