@@ -67,7 +67,7 @@ const navItems: NavItem[] = [
     <a
       href={languageToggleHref}
       aria-label={locale.nav.switchLanguage}
-      class="language-toggle inline-flex items-center gap-2 rounded-full border border-white/10 bg-[color-mix(in_srgb,var(--color-background),transparent_15%)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:text-maintext"
+      class="language-toggle inline-flex items-center gap-2 rounded-full border border-white/10 bg-[color-mix(in_srgb,var(--color-background),transparent_15%)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-text shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:text-maintext"
     >
       <span class="language-toggle-dot h-2 w-2 rounded-full bg-current opacity-70"></span>
       <span lang={isEnglish ? "es" : "en"}>{languageToggleLabel}</span>
@@ -93,13 +93,13 @@ const navItems: NavItem[] = [
             <li class="flex-1 md:flex-none">
               <a
                 href={item.href}
-                class="flex flex-col items-center justify-center gap-1 text-accent transition-colors text-xs md:text-base relative group min-h-11 md:min-h-0"
+                class="flex flex-col items-center justify-center gap-1 text-accent-text transition-colors text-xs md:text-base relative group min-h-11 md:min-h-0"
               >
                 <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all duration-300 scale-0 opacity-0 nav-indicator hidden md:block" />
                 <span class="md:hidden flex items-center justify-center w-6 h-6">
                   <Icon 
                     name={item.icon} 
-                    class="nav-icon w-full h-full text-accent/50 group-hover:text-accent transition-colors duration-300" 
+                    class="nav-icon w-full h-full text-accent-text/70 group-hover:text-accent-text transition-colors duration-300" 
                     aria-hidden="true"
                   />
                 </span>
@@ -275,7 +275,7 @@ const navItems: NavItem[] = [
       const scrollProgress = Math.min(window.scrollY / maxScroll, 1);
       const easeProgress = 1 - Math.pow(1 - scrollProgress, 4);
 
-      const minWidth = 620;
+      const minWidth = 660;
       const maxWidth = window.innerWidth * 0.8;
       // On narrow desktops maxWidth can sit below minWidth; clamp the travel so
       // the nav never grows back as the user scrolls.

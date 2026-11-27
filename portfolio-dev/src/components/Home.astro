@@ -16,14 +16,18 @@ interface LocaleData {
     name: string;
     subtitle: string;
     portraitAlt: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
   };
   home: {
     intro: string;
+    resumeUrl: string;
     socials: SocialLink[];
   };
 }
 
 const { locale } = Astro.props as { locale: LocaleData };
+const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
 ---
 <section id="home" class="hero">
                 <div class="hero-content ">
@@ -42,6 +46,23 @@ const { locale } = Astro.props as { locale: LocaleData };
                         <p class="hero-about">
                             {locale.home.intro}
                         </p>
+
+                        <div class="hero-actions">
+                            <a class="hero-cta hero-cta-primary" href="#projects">
+                                <span>{locale.hero.ctaPrimary}</span>
+                                <Icon name="mdi:arrow-down" class="h-4 w-4" aria-hidden="true" />
+                            </a>
+                            <a
+                                class="hero-cta hero-cta-secondary"
+                                href={resumeHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                download
+                            >
+                                <Icon name="mdi:file-download-outline" class="h-4 w-4" aria-hidden="true" />
+                                <span>{locale.hero.ctaSecondary}</span>
+                            </a>
+                        </div>
 
                         <div class="social-links">
                             {locale.home.socials.map((social) => (

@@ -32,8 +32,8 @@
 .portrait-dark,
 .portrait-light {
     display: none;
-    width: 450px;
-    height: 450px;
+    width: 380px;
+    height: 380px;
     border-radius: 50%;
     object-fit: cover;
     box-shadow: 0px 0px 20px 10px rgba(59, 59, 59, 0.2);
@@ -65,7 +65,7 @@
 
 .hero-subtitle {
     font-size: 1.15rem;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     margin: 0.75rem 0 0 0;
     font-weight: 500;
 }
@@ -75,7 +75,47 @@
     line-height: 1.6;
     color: var(--color-subtext);
     max-width: 32rem;
-    margin: 1.2rem 0 2rem 0;
+    margin: 1.2rem 0 1.75rem 0;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-cta:hover {
+    transform: translateY(-2px);
+}
+
+.hero-cta-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+}
+
+.hero-cta-secondary {
+    background: color-mix(in srgb, var(--color-accent), transparent 92%);
+    border: 1px solid color-mix(in srgb, var(--color-accent), transparent 60%);
+    color: var(--color-accent-text);
+}
+
+.hero-cta-secondary:hover {
+    background: color-mix(in srgb, var(--color-accent), transparent 85%);
 }
 
 .social-links {
@@ -128,13 +168,17 @@
         margin: 1rem 0 1.5rem 0;
     }
 
+    .hero-actions {
+        justify-content: center;
+    }
+
     .social-links {
         justify-content: center;
     }
 
     .portrait-dark,
     .portrait-light {
-        width: min(250px, 80vw);
-        height: min(250px, 80vw);
+        width: min(220px, 65vw);
+        height: min(220px, 65vw);
     }
 }

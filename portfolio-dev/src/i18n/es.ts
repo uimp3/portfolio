@@ -3,7 +3,7 @@ export default {
     "home": {
         "name": "Edwin Muñoz",
         "photoUrl": "favicon.svg",
-        "intro": "Ingeniero de Sistemas apasionado por el desarrollo backend y la creación de soluciones escalables. Especializado en Python, Django y desarrollo Full Stack con un enfoque en la automatización y la transformación digital.",
+        "intro": "Construyo sistemas backend con Python y Django: inventario, trazabilidad y herramientas de operación. Me importan las APIs limpias, los datos confiables y el software que resiste el uso real.",
         "introHtml": "Ingeniero de Sistemas apasionado por el <span class='text-white font-bold'>desarrollo backend</span>, la <span class='text-white font-bold'>IA</span> y la creación de <span class='text-white font-bold'>soluciones escalables</span>. Especializado en Python, Django y desarrollo Full Stack.",
         "webpageTitle": "Edwin Muñoz - Ingeniero de Sistemas",
         "resumeUrl": "cv/Edwin-Munoz-CV.pdf",
@@ -54,12 +54,14 @@ export default {
         title: "Ingeniero de Sistemas",
         subtitle: "Desarrollador Backend | IA | Python",
         portraitAlt: "Retrato de Edwin Muñoz",
+        ctaPrimary: "Ver proyectos",
+        ctaSecondary: "Descargar CV",
         title1: "Sobre mí",
         text: "Ingeniero de Sistemas con experiencia en desarrollo backend y full stack enfocado en automatización de procesos empresariales, optimización de operaciones y transformación digital. Sólidos conocimientos en Python, Django REST Framework, Spring Boot, Angular, PostgreSQL, Docker y desarrollo de API REST, con fuerte interés en arquitectura de software escalable y herramientas de desarrollo impulsadas por inteligencia artificial."
     },
     career: {
         title: "Carrera",
-        subtitle: "Mi experiencia profesional y logros",
+        subtitle: "Mi experiencia profesional",
         employers: [
             {
                 "company": "ECOMINDALA S.A.S.",

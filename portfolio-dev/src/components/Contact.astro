@@ -49,7 +49,7 @@ const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <span class="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent">
+          <span class="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent-text">
             <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
             {locale.contact.availability}
           </span>
@@ -59,7 +59,7 @@ const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
             target="_blank"
             rel="noopener noreferrer"
             download
-            class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-background transition-transform duration-200 hover:scale-[1.03]"
+            class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast transition-transform duration-200 hover:scale-[1.03]"
           >
             <Icon name="mdi:file-download-outline" class="h-4 w-4" aria-hidden="true" />
             {locale.contact.resumeLabel}
@@ -122,7 +122,7 @@ const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
               href={locale.footer.repo}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-1 text-subtext text-sm font-body hover:text-accent transition-colors"
+              class="flex items-center gap-1 text-subtext text-sm font-body hover:text-accent-text transition-colors"
             >
               {locale.footer.sourceCode}
               <Icon name="mdi:github" class="w-4 h-4" aria-hidden="true" />

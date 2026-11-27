@@ -68,7 +68,7 @@ const galleryAriaLabelText = galleryAriaLabel.replace("{name}", humanize(project
       href={project.htmlUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-[11px] font-medium text-accent transition-colors hover:bg-accent/20"
+      class="inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-[11px] font-medium text-accent-text transition-colors hover:bg-accent/20"
       aria-label={repoAriaLabelText}
     >
       <Icon name="mdi:open-in-new" class="w-4 h-4" aria-hidden="true" />
@@ -82,7 +82,7 @@ const galleryAriaLabelText = galleryAriaLabel.replace("{name}", humanize(project
 
   <div class="flex flex-wrap gap-2">
     {project.tags.map((tag) => (
-      <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/10 text-accent border border-accent/20">
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/10 text-accent-text border border-accent/20">
         {tag}
       </span>
     ))}
@@ -103,7 +103,7 @@ const galleryAriaLabelText = galleryAriaLabel.replace("{name}", humanize(project
   }
 
   .project-card:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.18);
+    outline: 2px solid var(--color-accent-text);
     outline-offset: 4px;
   }
 

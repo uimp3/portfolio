@@ -45,7 +45,7 @@ const employers = locale.career.employers;
             </p>
           </div>
 
-          <p class="mt-1 flex items-center gap-2 text-sm text-accent">
+          <p class="mt-1 flex items-center gap-2 text-sm text-accent-text">
             <Icon name="mdi:office-building-outline" class="h-4 w-4" aria-hidden="true" />
             <span class="font-medium">{employer.company}</span>
             <span class="text-subtext font-body">· {employer.type}</span>
@@ -57,7 +57,7 @@ const employers = locale.career.employers;
 
           <div class="mt-5 flex flex-wrap gap-2">
             {employer.skills.map((skill) => (
-              <span class="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent">
+              <span class="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent-text">
                 {skill}
               </span>
             ))}

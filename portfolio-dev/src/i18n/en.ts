@@ -3,7 +3,7 @@ export default {
     home: {
         "name": "Edwin Danilo Muñoz",
         "photoUrl": "favicon.svg",
-        "intro": "Systems Engineer passionate about backend development and building scalable solutions. Specialized in Python, Django, and Full Stack development with focus on automation and digital transformation.",
+        "intro": "I build backend systems with Python and Django: inventory, traceability, and operations tooling. I care about clean APIs, reliable data, and software that survives real-world use.",
         "introHtml": "Systems Engineer passionate about <span class='text-white font-bold'>backend development</span>, <span class='text-white font-bold'>AI</span>, and building <span class='text-white font-bold'>scalable solutions</span>. Specialized in Python, Django, and Full Stack development.",
         "webpageTitle": "Edwin Muñoz - Systems Engineer",
         "resumeUrl": "cv/Edwin-Munoz-CV.pdf",
@@ -43,7 +43,9 @@ export default {
         name: "Edwin Muñoz",
         title: "Systems Engineer",
         subtitle: "Backend Developer | AI | Python",
-        portraitAlt: "Portrait of Edwin Muñoz"
+        portraitAlt: "Portrait of Edwin Muñoz",
+        ctaPrimary: "View projects",
+        ctaSecondary: "Download CV"
     },
     
     nav: {
@@ -64,7 +66,7 @@ export default {
 
     career: {
         title: "Career",
-        subtitle: "My professional experience and achievements",
+        subtitle: "My professional experience",
         employers: [
             {
                 "company": "ECOMINDALA S.A.S.",
