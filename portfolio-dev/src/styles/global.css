@@ -175,6 +175,10 @@
     transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   /* Film grain: dithering to hide 8-bit gradient banding */
   body::before {
     content: "";

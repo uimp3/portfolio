@@ -32,6 +32,17 @@ interface LocaleData {
 
 const { locale } = Astro.props as { locale: LocaleData };
 const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
+
+const contactSocials = locale.home.socials.filter(
+  (social) =>
+    social.showInContact &&
+    social.url &&
+    social.url !== "#" &&
+    social.url !== "",
+);
+const primaryChannels = contactSocials.filter(
+  (social) => social.name === "Email" || social.name === "WhatsApp",
+);
 ---
 
 <section id="contact" class="pt-12 md:pt-20 pb-5 md:pb-5 px-12">
@@ -68,19 +79,31 @@ const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
         </div>
       </div>
 
+      <!-- Primary channels, reachable without scrolling past every card on mobile -->
+      <div class="flex flex-wrap gap-3 md:hidden">
+        {primaryChannels.map((social) => (
+          <a
+            href={social.url}
+            target={social.name === "Email" ? "_self" : "_blank"}
+            rel={social.name === "Email" ? undefined : "noopener noreferrer"}
+            class:list={[
+              "inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+              social.name === "Email"
+                ? "border border-accent/50 bg-accent/15 text-accent-text"
+                : "border border-accent/20 bg-accent/5 text-accent-text",
+            ]}
+          >
+            <Icon name={social.icon} class="h-4 w-4" aria-hidden="true" />
+            {social.name}
+          </a>
+        ))}
+      </div>
+
       <div
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center"
+        class="hidden grid-cols-1 gap-6 text-center sm:grid-cols-2 md:grid lg:grid-cols-4"
       >
         {
-          locale.home.socials
-            .filter(
-              (social) =>
-                social.showInContact &&
-                social.url &&
-                social.url !== "#" &&
-                social.url !== "",
-            )
-            .map((social) => (
+          contactSocials.map((social) => (
               <a
                 href={social.url}
                 target={social.name === "Email" ? "_self" : "_blank"}
@@ -106,8 +129,7 @@ const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
         }
       </div>
 
-      <!-- /* FOOTER */ -->
-      <div class="contact-footer pt-5 border-t border-white/5">
+      <footer class="contact-footer pt-5 border-t border-white/5">
         <div
           class="flex flex-col md:flex-row justify-between items-center gap-4"
         >
@@ -129,7 +151,7 @@ const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
             </a>
           </div>
         </div>
-      </div>
+      </footer>
     </div>
   </div>
 </section>

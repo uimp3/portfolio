@@ -42,7 +42,7 @@ const navItems: NavItem[] = [
   {
     label: locale.nav.projects,
     href: "#projects",
-    icon: `mdi:computer`,
+    icon: `mdi:folder-multiple-outline`,
   },
   {
     label: locale.nav.tech,
@@ -62,12 +62,12 @@ const navItems: NavItem[] = [
 ];
 ---
 
-<div class="fixed top-4 right-4 z-50 md:top-4 md:right-4 flex items-center gap-3 reveal-content" style="animation-delay: 700ms;">
+<div class="absolute top-3 right-3 z-50 flex items-center gap-2 rounded-full border border-white/10 bg-background/70 p-1 backdrop-blur-md md:fixed md:top-4 md:right-4 md:gap-3 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none reveal-content" style="animation-delay: 700ms;">
   <div id="language-toggle-wrapper">
     <a
       href={languageToggleHref}
       aria-label={locale.nav.switchLanguage}
-      class="language-toggle inline-flex items-center gap-2 rounded-full border border-white/10 bg-[color-mix(in_srgb,var(--color-background),transparent_15%)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-text shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:text-maintext"
+      class="language-toggle inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-[color-mix(in_srgb,var(--color-background),transparent_15%)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-text shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:text-maintext"
     >
       <span class="language-toggle-dot h-2 w-2 rounded-full bg-current opacity-70"></span>
       <span lang={isEnglish ? "es" : "en"}>{languageToggleLabel}</span>
@@ -95,7 +95,6 @@ const navItems: NavItem[] = [
                 href={item.href}
                 class="flex flex-col items-center justify-center gap-1 text-accent-text transition-colors text-xs md:text-base relative group min-h-11 md:min-h-0"
               >
-                <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all duration-300 scale-0 opacity-0 nav-indicator hidden md:block" />
                 <span class="md:hidden flex items-center justify-center w-6 h-6">
                   <Icon 
                     name={item.icon} 
@@ -146,11 +145,6 @@ const navItems: NavItem[] = [
     
     border-radius: 9999px;
     backdrop-filter: blur(10px);
-  }
-
-  nav a.active .nav-indicator {
-    transform: translateY(-50%) scale(1);
-    opacity: 0;
   }
 
   /* Base state for the link text */

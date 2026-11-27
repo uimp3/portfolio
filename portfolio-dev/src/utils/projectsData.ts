@@ -15,6 +15,7 @@ const FEATURED_REPOS = [
 
 export interface ProjectCardData {
   name: string;
+  title: string;
   description: string;
   tags: string[];
   htmlUrl: string;
@@ -22,6 +23,7 @@ export interface ProjectCardData {
 }
 
 interface ProjectsLocale {
+  titles: Record<string, string>;
   descriptions: Record<string, string>;
   screenshotAlt: string;
 }
@@ -51,10 +53,12 @@ export const getProjectCards = async (locale: ProjectsLocale): Promise<ProjectCa
     .map((repo) => {
       const tags = repo.topics.length ? repo.topics : repo.language ? [repo.language] : [];
       const description = locale.descriptions[repo.name] || repo.description || "";
+      const title = locale.titles[repo.name] || repo.name;
       const gallery = getProjectGallery(repo.name, repo.name, locale.screenshotAlt);
 
       return {
         name: repo.name,
+        title,
         description,
         tags,
         htmlUrl: repo.html_url,

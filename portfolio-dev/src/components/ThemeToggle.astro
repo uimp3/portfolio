@@ -38,11 +38,12 @@ const { labels } = Astro.props;
     color: var(--color-background);
   }
 
-  :global([data-theme$="-dark"]) .sun-icon {
+  /* Show the icon for the action the next click performs */
+  :global([data-theme$="-dark"]) .moon-icon {
     display: none;
   }
   
-  :global([data-theme$="-light"]) .moon-icon {
+  :global([data-theme$="-light"]) .sun-icon {
     display: none;
   }
 </style>

@@ -96,6 +96,15 @@ export default {
             openProject: "Open project",
             counter: "Screenshot {current} of {total}",
         },
+        titles: {
+            "portfolio": "Portfolio",
+            "Retro-Car-Racing": "Retro Car Racing",
+            "la_cosecha": "La Cosecha",
+            "TaskManagerIA": "Task Manager AI",
+            "CanchasSinteticas": "Synthetic Fields Manager",
+            "reto_unidad1_edwin_munoz": "Data Science Exercises",
+            "ecomindala-coffee-traceability-case-study": "Coffee Traceability Platform"
+        },
         descriptions: {
             "portfolio": "My personal portfolio, built with Astro and Tailwind CSS.",
             "Retro-Car-Racing": "A 2D car racing game built with Python and PyGame, inspired by the classic \"Brick Game Classic Car Race\".",
