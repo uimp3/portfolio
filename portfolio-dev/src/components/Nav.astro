@@ -272,13 +272,26 @@ const navItems: NavItem[] = [
 
       if (window.innerWidth >= 768) {
         nav?.style.setProperty("width", `${currentWidth}px`);
+      } else {
+        nav?.style.removeProperty("width");
       }
     } else {
       nav?.classList.remove("scrolling");
-      // nav?.style.setProperty("width", "80%");
+      nav?.style.removeProperty("width");
     }
     rafId = null;
   }
+
+  // Never leave a desktop inline width behind after resizing to mobile.
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth < 768) {
+        nav?.style.removeProperty("width");
+      }
+    },
+    { passive: true }
+  );
 
   window.addEventListener(
     "scroll",

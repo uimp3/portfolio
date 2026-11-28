@@ -1,5 +1,6 @@
 export default {
     webpageTitle: "Portfolio - Edwin Muñoz",
+    webpageDescription: "Backend-focused Systems Engineer building inventory, traceability and operations systems with Python and Django. Bilingual portfolio with real projects and screenshots.",
     home: {
         "name": "Edwin Danilo Muñoz",
         "photoUrl": "favicon.svg",
@@ -50,7 +51,6 @@ export default {
     
     nav: {
         home: "Home",
-        career: "Career",
         projects: "Projects",
         tech: "Technologies",
         contact: "Contact",
@@ -65,8 +65,6 @@ export default {
     // },
 
     career: {
-        title: "Career",
-        subtitle: "My professional experience",
         employers: [
             {
                 "company": "ECOMINDALA S.A.S.",

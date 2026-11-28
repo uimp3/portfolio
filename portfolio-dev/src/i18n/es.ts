@@ -1,5 +1,6 @@
 export default {
     webpageTitle: "Portafolio - Edwin Muñoz",
+    webpageDescription: "Ingeniero de Sistemas enfocado en backend: construyo sistemas de inventario, trazabilidad y operaciones con Python y Django. Portafolio bilingüe con proyectos y capturas reales.",
     "home": {
         "name": "Edwin Muñoz",
         "photoUrl": "favicon.svg",
@@ -41,7 +42,6 @@ export default {
     },
     nav: {
         home: "Inicio",
-        career: "Carrera",
         projects: "Proyectos",
         tech: "Tecnologías",
         contact: "Contacto",
@@ -60,8 +60,6 @@ export default {
         text: "Ingeniero de Sistemas con experiencia en desarrollo backend y full stack enfocado en automatización de procesos empresariales, optimización de operaciones y transformación digital. Sólidos conocimientos en Python, Django REST Framework, Spring Boot, Angular, PostgreSQL, Docker y desarrollo de API REST, con fuerte interés en arquitectura de software escalable y herramientas de desarrollo impulsadas por inteligencia artificial."
     },
     career: {
-        title: "Carrera",
-        subtitle: "Mi experiencia profesional",
         employers: [
             {
                 "company": "ECOMINDALA S.A.S.",

@@ -162,7 +162,8 @@
 
 @media (max-width: 960px) {
     .hero {
-        padding-bottom: 9rem;
+        min-height: auto;
+        padding: 5rem 0 7rem;
     }
 
     .hero-content {

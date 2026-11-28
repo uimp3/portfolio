@@ -94,9 +94,9 @@ export const getProjectCards = async (locale: ProjectsLocale): Promise<ProjectCa
   return repos
     .map((repo) => {
       const fallbackTags = repo.topics.length ? repo.topics : repo.language ? [repo.language] : [];
-      const tags = locale.cardTags[repo.name] ?? fallbackTags.slice(0, 3);
-      const description = locale.descriptions[repo.name] || repo.description || "";
-      const title = locale.titles[repo.name] || repo.name;
+      const tags = locale.cardTags?.[repo.name] ?? fallbackTags.slice(0, 3);
+      const description = locale.descriptions?.[repo.name] || repo.description || "";
+      const title = locale.titles?.[repo.name] || repo.name;
       const gallery = getProjectGallery(repo.name, repo.name, locale.screenshotAlt);
 
       return {

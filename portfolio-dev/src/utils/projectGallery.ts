@@ -16,6 +16,16 @@ export const PROJECT_FOLDER_MAP: Record<string, string> = {
   la_cosecha: "la_cosecha",
 };
 
+/**
+ * Maps a repo to the screenshot filename that should lead its gallery.
+ * Without this, alphabetical order picks login/gate screens as the cover.
+ */
+const PROJECT_COVER_MAP: Record<string, string> = {
+  "ecomindala-coffee-traceability-case-study": "2admin_logged_in",
+  "la_cosecha": "2.png",
+  "Retro-Car-Racing": "191629",
+};
+
 export const humanize = (name: string) =>
   name
     .replace(/[-_]+/g, " ")
@@ -70,9 +80,23 @@ export const getProjectGallery = (
   const folderName = PROJECT_FOLDER_MAP[repoName] || repoName;
   const folderMarker = `/projects/${folderName}/`;
 
-  return Object.entries(projectAssetModules)
+  const entries = Object.entries(projectAssetModules)
     .filter(([path]) => path.includes(folderMarker))
-    .sort(([leftPath], [rightPath]) => leftPath.localeCompare(rightPath))
+    .sort(([leftPath], [rightPath]) => leftPath.localeCompare(rightPath));
+
+  // Promote the curated cover to the first position.
+  const coverToken = PROJECT_COVER_MAP[repoName]?.toLowerCase();
+  if (coverToken) {
+    const coverIndex = entries.findIndex(([path]) =>
+      path.toLowerCase().includes(coverToken)
+    );
+    if (coverIndex > 0) {
+      const [coverEntry] = entries.splice(coverIndex, 1);
+      entries.unshift(coverEntry);
+    }
+  }
+
+  return entries
     .map(([, asset], index) => ({
       src: toAssetSrc(asset),
       alt: altTemplate

@@ -8,11 +8,11 @@ import Contact from "../../components/Contact.astro";
 import localData from "../../i18n/es.ts";
 import { languages } from "../../i18n";
 
-const { webpageTitle } = localData;
+const { webpageTitle, webpageDescription } = localData;
 const t = languages.es;
 ---
 
-<Layout title={webpageTitle} lang="es">
+<Layout title={webpageTitle} description={webpageDescription} lang="es">
   <Nav locale={t}/>
   <Home locale={t}/>
   <Projects locale={t}/>

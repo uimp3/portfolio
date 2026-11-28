@@ -240,7 +240,7 @@ const { projects, labels } = Astro.props;
 
       modalImage.setAttribute('src', image.src);
       modalImage.setAttribute('alt', image.alt || '');
-      const titleParts = (project.name || '').replace(/[-_]+/g, ' ').split(' ');
+      const titleParts = (project.title || project.name || '').replace(/[-_]+/g, ' ').split(' ');
       let formattedTitle = '';
 
       for (let index = 0; index < titleParts.length; index += 1) {
