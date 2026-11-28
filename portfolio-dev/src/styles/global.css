@@ -179,6 +179,11 @@
     text-wrap: pretty;
   }
 
+  section[id] {
+    scroll-margin-top: 5rem;
+    scroll-margin-bottom: 6rem;
+  }
+
   /* Film grain: dithering to hide 8-bit gradient banding */
   body::before {
     content: "";

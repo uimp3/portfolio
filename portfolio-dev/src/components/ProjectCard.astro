@@ -6,20 +6,17 @@ import type { ProjectCardData } from "../utils/projectsData";
 interface Props {
   project: ProjectCardData;
   index: number;
-  galleryLabel: string;
   galleryAriaLabel: string;
   repoLabel: string;
   repoAriaLabel: string;
 }
 
-const { project, index, galleryLabel, galleryAriaLabel, repoLabel, repoAriaLabel } = Astro.props;
+const { project, index, galleryAriaLabel, repoLabel, repoAriaLabel } = Astro.props;
 
 const cover = project.gallery[0];
 const displayTitle = project.title || humanize(project.name);
 const repoAriaLabelText = repoAriaLabel.replace("{name}", displayTitle);
 const galleryAriaLabelText = galleryAriaLabel.replace("{name}", displayTitle);
-const visibleTags = project.tags.slice(0, 5);
-const extraTags = project.tags.slice(5);
 ---
 
 <article
@@ -41,58 +38,46 @@ const extraTags = project.tags.slice(5);
           height="500"
           loading="lazy"
           decoding="async"
-          class="h-full w-full object-contain"
+          class="h-full w-full object-cover"
         />
-        <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent"></div>
-        <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.3em] text-white/80 font-semibold">
-              {galleryLabel}
-            </p>
-          </div>
-          <div class="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs text-white/90">
-            <Icon name="mdi:image-multiple-outline" class="w-4 h-4" aria-hidden="true" />
-            <span>{project.gallery.length}</span>
-          </div>
+        <div
+          class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm"
+          aria-hidden="true"
+        >
+          <Icon name="mdi:image-multiple-outline" class="h-3.5 w-3.5" />
+          <span>{project.gallery.length}</span>
         </div>
       </div>
     </button>
   )}
 
-  <div class="mb-3 flex items-start justify-between gap-4">
-    <h3 class="text-maintext font-heading font-bold text-lg break-words min-w-0">
-      {displayTitle}
-    </h3>
-    <a
-      href={project.htmlUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-[11px] font-medium text-accent-text transition-colors hover:bg-accent/20"
-      aria-label={repoAriaLabelText}
-    >
-      <Icon name="mdi:open-in-new" class="w-4 h-4" aria-hidden="true" />
-      <span>{repoLabel}</span>
-    </a>
-  </div>
+  <h3 class="mb-2 text-maintext font-heading font-bold text-lg break-words">
+    {displayTitle}
+  </h3>
 
   <p class="text-subtext font-body text-sm leading-relaxed mb-5 flex-1">
     {project.description}
   </p>
 
   <div class="flex flex-wrap gap-2">
-    {visibleTags.map((tag) => (
+    {project.tags.map((tag) => (
       <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/10 text-accent-text border border-accent/20">
         {tag}
       </span>
     ))}
-    {extraTags.length > 0 && (
-      <span
-        class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-transparent text-subtext border border-white/10"
-        title={extraTags.join(", ")}
-      >
-        +{extraTags.length}
-      </span>
-    )}
+  </div>
+
+  <div class="mt-5 flex justify-end">
+    <a
+      href={project.htmlUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-[11px] font-medium text-accent-text transition-colors hover:bg-accent/20"
+      aria-label={repoAriaLabelText}
+    >
+      <Icon name="mdi:open-in-new" class="w-4 h-4" aria-hidden="true" />
+      <span>{repoLabel}</span>
+    </a>
   </div>
 </article>
 

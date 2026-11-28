@@ -19,6 +19,9 @@ interface LocaleData {
     ctaPrimary: string;
     ctaSecondary: string;
   };
+  career: {
+    employers: Employer[];
+  };
   home: {
     intro: string;
     resumeUrl: string;
@@ -26,8 +29,15 @@ interface LocaleData {
   };
 }
 
+interface Employer {
+  company: string;
+  role: string;
+  period: string;
+}
+
 const { locale } = Astro.props as { locale: LocaleData };
 const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
+const currentRole = locale.career.employers[0];
 ---
 <section id="home" class="hero">
                 <div class="hero-content ">
@@ -42,6 +52,13 @@ const resumeHref = `${import.meta.env.BASE_URL}${locale.home.resumeUrl}`;
                         <p class="hero-subtitle">
                             {locale.hero.subtitle}
                         </p>
+
+                        {currentRole && (
+                            <p class="hero-career">
+                                <Icon name="mdi:briefcase-outline" class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                <span>{currentRole.role} · <span class="hero-career-company">{currentRole.company}</span> · {currentRole.period}</span>
+                            </p>
+                        )}
 
                         <p class="hero-about">
                             {locale.home.intro}

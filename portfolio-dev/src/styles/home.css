@@ -70,6 +70,21 @@
     font-weight: 500;
 }
 
+.hero-career {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.75rem 0 0 0;
+    font-size: 0.85rem;
+    color: var(--color-subtext);
+}
+
+.hero-career-company {
+    color: var(--color-accent-text);
+    font-weight: 600;
+}
+
 .hero-about {
     font-size: 1rem;
     line-height: 1.6;
@@ -146,6 +161,10 @@
 }
 
 @media (max-width: 960px) {
+    .hero {
+        padding-bottom: 9rem;
+    }
+
     .hero-content {
         flex-direction: column;
         gap: 1.5rem;

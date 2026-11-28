@@ -105,6 +105,12 @@ export default {
             "reto_unidad1_edwin_munoz": "Data Science Exercises",
             "ecomindala-coffee-traceability-case-study": "Coffee Traceability Platform"
         },
+        cardTags: {
+            "ecomindala-coffee-traceability-case-study": ["Django", "DRF", "PostgreSQL"],
+            "la_cosecha": ["FastAPI", "PostgreSQL", "REST API"],
+            "Retro-Car-Racing": ["Python", "PyGame", "OOP"],
+            "portfolio": ["Astro", "Tailwind CSS", "TypeScript"]
+        },
         descriptions: {
             "portfolio": "My personal portfolio, built with Astro and Tailwind CSS.",
             "Retro-Car-Racing": "A 2D car racing game built with Python and PyGame, inspired by the classic \"Brick Game Classic Car Race\".",

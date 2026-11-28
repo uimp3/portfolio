@@ -22,6 +22,7 @@ interface LocaleData {
       counter: string;
     };
     titles: Record<string, string>;
+    cardTags: Record<string, string[]>;
     descriptions: Record<string, string>;
   };
 }
@@ -47,7 +48,6 @@ const projectCards = await getProjectCards(locale.projects);
         <ProjectCard
           project={project}
           index={index}
-          galleryLabel={locale.projects.galleryLabel}
           galleryAriaLabel={locale.projects.galleryAriaLabel}
           repoLabel={locale.projects.repoLabel}
           repoAriaLabel={locale.projects.repoAriaLabel}

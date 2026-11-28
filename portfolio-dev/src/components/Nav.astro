@@ -35,11 +35,6 @@ const navItems: NavItem[] = [
     icon: `mdi:home`,
   },
   {
-    label: locale.nav.career,
-    href: "#career",
-    icon: `mdi:briefcase-outline`,
-  },
-  {
     label: locale.nav.projects,
     href: "#projects",
     icon: `mdi:folder-multiple-outline`,
@@ -314,7 +309,7 @@ const navItems: NavItem[] = [
   document.addEventListener("DOMContentLoaded", () => {
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { threshold: 0.5 };
+    const observerOptions = { rootMargin: "-40% 0px -55% 0px", threshold: 0 };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach((entry) => {
