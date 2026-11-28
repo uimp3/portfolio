@@ -163,7 +163,7 @@
 @media (max-width: 960px) {
     .hero {
         min-height: auto;
-        padding: 5rem 0 7rem;
+        padding: 4rem 0 7rem;
     }
 
     .hero-content {
@@ -185,11 +185,12 @@
 
     .hero-about {
         max-width: 100%;
-        margin: 1rem 0 1.5rem 0;
+        margin: 1rem 0 1rem 0;
     }
 
     .hero-actions {
         justify-content: center;
+        margin-bottom: 1.25rem;
     }
 
     .social-links {
@@ -198,7 +199,7 @@
 
     .portrait-dark,
     .portrait-light {
-        width: min(220px, 65vw);
-        height: min(220px, 65vw);
+        width: min(200px, 55vw);
+        height: min(200px, 55vw);
     }
 }
