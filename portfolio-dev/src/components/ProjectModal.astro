@@ -287,6 +287,7 @@ const { projects, labels } = Astro.props;
     let previousFocus: HTMLElement | null = null;
     let closeTimer: number | null = null;
     let swapToken = 0;
+    let nextClearTimer: number | null = null;
 
     const openActiveProject = () => {
       const project = projects[activeProjectIndex];
@@ -306,10 +307,34 @@ const { projects, labels } = Astro.props;
       modalImage.setAttribute('alt', image.alt || '');
     };
 
-    const clearNextImage = () => {
-      modalImageNext?.classList.remove('is-visible');
-      modalImageNext?.removeAttribute('src');
-      modalImageNext?.setAttribute('alt', '');
+    const clearNextImage = (delayMs = 0) => {
+      if (!modalImageNext) {
+        return;
+      }
+      if (nextClearTimer !== null) {
+        window.clearTimeout(nextClearTimer);
+        nextClearTimer = null;
+      }
+      modalImageNext.classList.remove('is-visible');
+      const srcToClear = modalImageNext.getAttribute('src');
+      const clear = () => {
+        if (modalImageNext.classList.contains('is-visible')) {
+          return;
+        }
+        if (srcToClear && modalImageNext.getAttribute('src') !== srcToClear) {
+          return;
+        }
+        modalImageNext.removeAttribute('src');
+        modalImageNext.setAttribute('alt', '');
+      };
+      if (delayMs > 0) {
+        nextClearTimer = window.setTimeout(() => {
+          nextClearTimer = null;
+          clear();
+        }, delayMs);
+      } else {
+        clear();
+      }
     };
 
     /**
@@ -339,7 +364,12 @@ const { projects, labels } = Astro.props;
           modalImage?.setAttribute('src', previousSrc);
           modalImage?.setAttribute('alt', modalImageNext.getAttribute('alt') || '');
         }
-        clearNextImage();
+        // Keep the src while it fades out; the new src replaces it below.
+        modalImageNext.classList.remove('is-visible');
+      }
+      if (nextClearTimer !== null) {
+        window.clearTimeout(nextClearTimer);
+        nextClearTimer = null;
       }
 
       const token = ++swapToken;
@@ -358,7 +388,7 @@ const { projects, labels } = Astro.props;
           }
           done = true;
           setPrimaryImage(image);
-          clearNextImage();
+          clearNextImage(200);
         };
         modalImageNext.addEventListener('transitionend', finish, { once: true });
         window.setTimeout(finish, 240);
