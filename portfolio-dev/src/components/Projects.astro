@@ -75,10 +75,15 @@ const projectCards = await getProjectCards(locale.projects);
 
 <style>
   /* Header Initial State (only when JS can reveal it) */
+  .project-header {
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   :global(html.js) .project-header {
     opacity: 0;
     transform: translateY(20px) scale(0.95);
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .project-header.reveal {

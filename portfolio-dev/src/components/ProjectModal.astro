@@ -32,6 +32,7 @@ const { projects, labels } = Astro.props;
 
       <figure class="project-modal-frame">
         <img data-modal-image alt="" class="project-modal-image" decoding="async" />
+        <img data-modal-image-next alt="" aria-hidden="true" class="project-modal-image project-modal-image-next" decoding="async" />
       </figure>
 
       <button type="button" class="project-modal-nav project-modal-next" data-modal-next aria-label={labels.next}>
@@ -42,7 +43,7 @@ const { projects, labels } = Astro.props;
     <div class="project-modal-footer">
       <div>
         <h3 id="project-modal-title" data-modal-title class="text-lg font-heading font-bold text-maintext"></h3>
-        <p class="text-sm text-subtext mt-1" data-modal-counter data-counter-template={labels.counter}></p>
+        <p class="text-sm text-subtext mt-1" data-modal-counter data-counter-template={labels.counter} aria-live="polite"></p>
       </div>
       <a href="#" target="_blank" rel="noopener noreferrer" class="project-modal-link" data-modal-link data-open-label={labels.openProject}>
         <Icon name="mdi:open-in-new" class="w-4 h-4" aria-hidden="true" />
@@ -59,6 +60,15 @@ const { projects, labels } = Astro.props;
     position: fixed;
     inset: 0;
     z-index: 60;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 0.24s;
+  }
+
+  .project-modal.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transition: visibility 0s;
   }
 
   .project-modal[hidden] {
@@ -70,6 +80,12 @@ const { projects, labels } = Astro.props;
     inset: 0;
     background: rgba(3, 7, 18, 0.78);
     backdrop-filter: blur(16px);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .project-modal.is-open .project-modal-backdrop {
+    opacity: 1;
   }
 
   .project-modal-panel {
@@ -78,11 +94,22 @@ const { projects, labels } = Astro.props;
     width: min(92vw, 920px);
     margin: 6vh auto 0;
     border-radius: 1rem;
-    background: color-mix(in srgb, var(--color-accent), transparent 92%);
+    background: color-mix(in srgb, var(--color-background) 96%, var(--color-accent));
     border: 1px solid color-mix(in srgb, var(--color-accent), transparent 82%);
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
     padding: 1.5rem;
     backdrop-filter: blur(12px);
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+    transition:
+      opacity 0.2s ease,
+      transform 0.22s ease;
+  }
+
+  .project-modal.is-open .project-modal-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .project-modal-close,
@@ -91,6 +118,16 @@ const { projects, labels } = Astro.props;
     border: 1px solid color-mix(in srgb, var(--color-accent), transparent 80%);
     background: color-mix(in srgb, var(--color-accent), transparent 90%);
     color: var(--color-accent-text);
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.12s ease;
+  }
+
+  .project-modal-close:active,
+  .project-modal-nav:active,
+  .project-modal-link:active {
+    transform: scale(0.95);
   }
 
   .project-modal-close:hover,
@@ -120,6 +157,7 @@ const { projects, labels } = Astro.props;
   }
 
   .project-modal-frame {
+    position: relative;
     margin: 0;
     border-radius: 1rem;
     overflow: hidden;
@@ -132,6 +170,36 @@ const { projects, labels } = Astro.props;
     height: 100%;
     object-fit: contain;
     display: block;
+  }
+
+  .project-modal-image-next {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+
+  .project-modal-image-next.is-visible {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-modal,
+    .project-modal.is-open,
+    .project-modal-panel,
+    .project-modal.is-open .project-modal-panel,
+    .project-modal-image-next {
+      transition: none;
+    }
+
+    .project-modal:not(.is-open) {
+      visibility: hidden;
+    }
+
+    .project-modal.is-open {
+      visibility: visible;
+    }
   }
 
   .project-modal-nav {
@@ -188,6 +256,7 @@ const { projects, labels } = Astro.props;
     modal.dataset.bound = 'true';
 
     const modalImage = document.querySelector('[data-modal-image]');
+    const modalImageNext = document.querySelector('[data-modal-image-next]');
     const modalTitle = document.querySelector('[data-modal-title]');
     const modalCounter = document.querySelector('[data-modal-counter]');
     const modalLink = document.querySelector('[data-modal-link]');
@@ -199,6 +268,7 @@ const { projects, labels } = Astro.props;
 
     let projects: Array<{
       name?: string;
+      title?: string;
       htmlUrl?: string;
       gallery?: Array<{ src?: string; alt?: string }>;
     }> = [];
@@ -215,6 +285,8 @@ const { projects, labels } = Astro.props;
     let activeProjectIndex = 0;
     let activeImageIndex = 0;
     let previousFocus: HTMLElement | null = null;
+    let closeTimer: number | null = null;
+    let swapToken = 0;
 
     const openActiveProject = () => {
       const project = projects[activeProjectIndex];
@@ -226,7 +298,80 @@ const { projects, labels } = Astro.props;
       window.open(project.htmlUrl, '_blank', 'noopener,noreferrer');
     };
 
-    const renderModal = () => {
+    const setPrimaryImage = (image: { src?: string; alt?: string }) => {
+      if (!modalImage || !image.src) {
+        return;
+      }
+      modalImage.setAttribute('src', image.src);
+      modalImage.setAttribute('alt', image.alt || '');
+    };
+
+    const clearNextImage = () => {
+      modalImageNext?.classList.remove('is-visible');
+      modalImageNext?.removeAttribute('src');
+      modalImageNext?.setAttribute('alt', '');
+    };
+
+    /**
+     * True crossfade: the incoming screenshot fades in over the current one,
+     * then becomes the primary image. Reduced motion swaps instantly.
+     */
+    const crossfadeImage = (image: { src?: string; alt?: string }) => {
+      if (!image.src) {
+        return;
+      }
+
+      if (!modalImageNext) {
+        setPrimaryImage(image);
+        return;
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setPrimaryImage(image);
+        clearNextImage();
+        return;
+      }
+
+      // Finalize an in-flight swap before starting the next one.
+      if (modalImageNext.classList.contains('is-visible')) {
+        const previousSrc = modalImageNext.getAttribute('src');
+        if (previousSrc) {
+          modalImage?.setAttribute('src', previousSrc);
+          modalImage?.setAttribute('alt', modalImageNext.getAttribute('alt') || '');
+        }
+        clearNextImage();
+      }
+
+      const token = ++swapToken;
+      modalImageNext.setAttribute('alt', image.alt || '');
+      modalImageNext.setAttribute('src', image.src);
+
+      const reveal = () => {
+        if (token !== swapToken) {
+          return;
+        }
+        modalImageNext.classList.add('is-visible');
+        let done = false;
+        const finish = () => {
+          if (done || token !== swapToken) {
+            return;
+          }
+          done = true;
+          setPrimaryImage(image);
+          clearNextImage();
+        };
+        modalImageNext.addEventListener('transitionend', finish, { once: true });
+        window.setTimeout(finish, 240);
+      };
+
+      if (modalImageNext.complete && modalImageNext.naturalWidth > 0) {
+        requestAnimationFrame(reveal);
+      } else {
+        modalImageNext.addEventListener('load', reveal, { once: true });
+      }
+    };
+
+    const renderModal = (crossfade = false) => {
       const project = projects[activeProjectIndex];
       const image = project?.gallery?.[activeImageIndex];
 
@@ -238,8 +383,13 @@ const { projects, labels } = Astro.props;
         return;
       }
 
-      modalImage.setAttribute('src', image.src);
-      modalImage.setAttribute('alt', image.alt || '');
+      if (crossfade) {
+        crossfadeImage(image);
+      } else {
+        setPrimaryImage(image);
+        clearNextImage();
+      }
+
       const titleParts = (project.title || project.name || '').replace(/[-_]+/g, ' ').split(' ');
       let formattedTitle = '';
 
@@ -278,18 +428,30 @@ const { projects, labels } = Astro.props;
       activeImageIndex = 0;
       renderModal();
       previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      if (closeTimer !== null) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
       modal?.removeAttribute('hidden');
       modal?.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => modal?.classList.add('is-open'));
       (modal?.querySelector('.project-modal-close') as HTMLElement | null)?.focus();
     };
 
     const closeModal = () => {
-      modal?.setAttribute('hidden', '');
+      if (closeTimer !== null) {
+        return;
+      }
+      modal?.classList.remove('is-open');
       modal?.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      previousFocus?.focus();
-      previousFocus = null;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      closeTimer = window.setTimeout(() => {
+        document.body.style.overflow = '';
+        previousFocus?.focus();
+        previousFocus = null;
+        closeTimer = null;
+      }, reduceMotion ? 0 : 280);
     };
 
     const goToImage = (delta: number) => {
@@ -298,7 +460,7 @@ const { projects, labels } = Astro.props;
         return;
       }
       activeImageIndex = (activeImageIndex + delta + count) % count;
-      renderModal();
+      renderModal(true);
     };
 
     galleryTriggers.forEach((trigger) => {
@@ -324,7 +486,11 @@ const { projects, labels } = Astro.props;
     });
 
     document.addEventListener('keydown', (event) => {
-      if (modal?.hasAttribute('hidden')) {
+      if (!modal?.classList.contains('is-open')) {
+        return;
+      }
+
+      if (closeTimer !== null) {
         return;
       }
 

@@ -109,7 +109,7 @@ const primaryChannels = contactSocials.filter(
                 target={social.name === "Email" ? "_self" : "_blank"}
                 rel={social.name === "Email" ? undefined : "noopener noreferrer"}
                 class:list={[
-                  "contact-card group p-8 rounded-2xl transition-all duration-300",
+                  "contact-card group p-8 rounded-2xl",
                   social.name === "Email"
                     ? "bg-accent/15 border-2 border-accent/50 hover:border-accent/70 hover:bg-accent/20"
                     : "bg-accent/5 border border-accent/10 hover:border-accent/40 hover:bg-accent/10",
@@ -158,18 +158,31 @@ const primaryChannels = contactSocials.filter(
 
 <style>
   /* Header & Footer Initial State (only when JS can reveal them) */
+  .contact-header,
+  .contact-footer {
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   :global(html.js) .contact-header,
   :global(html.js) .contact-footer {
     opacity: 0;
     transform: translateY(20px);
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* Cards Initial State */
+  .contact-card {
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
   :global(html.js) .contact-card {
     opacity: 0;
     transform: translateY(20px) scale(0.95);
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* Shared Revealed State */

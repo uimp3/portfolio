@@ -30,7 +30,17 @@ const { labels } = Astro.props;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+
+  #theme-toggle:active {
+    transform: scale(0.94);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #theme-toggle:active {
+      transform: none;
+    }
   }
 
   #theme-toggle:hover {
